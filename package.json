@@ -1,0 +1,15 @@
+{
+  "name": "iwuls-game-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ultra-lightweight Tauri v2 + Rust desktop game launcher engineered for low-spec PCs (2-4 GB RAM).",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "signer:generate": "tauri signer generate -w ~/.tauri/iwuls-game-launcher.key"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0"
+  }
+}

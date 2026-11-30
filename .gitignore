@@ -1,0 +1,25 @@
+# Rust / Cargo build outputs
+/src-tauri/target/
+/target/
+**/target/
+src-tauri/gen/schemas/
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+
+# Tauri updater signing keys & generated signatures (NEVER commit private keys)
+*.key
+*.key.pub
+*.sig
+.env
+.env.local
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/

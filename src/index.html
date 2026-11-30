@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iwul's Game Launcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">I&#9654;</span>
+        <div class="brand-text">
+          <h1>Iwul's Game Launcher</h1>
+          <span id="library-count" class="count-badge">0 games</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-rescan" type="button" class="btn btn-secondary">Rescan Games</button>
+        <button id="btn-toggle-add" type="button" class="btn btn-secondary" aria-expanded="false" aria-controls="manual-add-panel">+ Manual Add</button>
+        <button id="btn-check-updates" type="button" class="btn btn-secondary">Check Updates</button>
+      </div>
+    </header>
+
+    <section id="updater-bar" class="updater-bar" hidden aria-live="polite">
+      <div class="updater-info">
+        <strong id="updater-title">Updates</strong>
+        <span id="updater-message"></span>
+        <p id="updater-notes" class="updater-notes" hidden></p>
+      </div>
+      <div class="updater-actions">
+        <button id="btn-install-update" type="button" class="btn btn-primary" hidden>Install &amp; Relaunch</button>
+        <button id="btn-dismiss-update" type="button" class="btn btn-ghost">Dismiss</button>
+      </div>
+    </section>
+
+    <section id="manual-add-panel" class="manual-panel" hidden aria-label="Add a game manually">
+      <div class="manual-panel-header">
+        <h2>Add Custom / Portable Game</h2>
+        <button id="btn-close-add" type="button" class="btn btn-ghost">Close</button>
+      </div>
+
+      <form id="manual-add-form" class="manual-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="input-name">Game Name *</label>
+            <input id="input-name" name="name" type="text" required placeholder="e.g., Hollow Knight" autocomplete="off" />
+          </div>
+
+          <div class="field">
+            <label for="input-exe">Executable Path (.exe) *</label>
+            <div class="input-with-btn">
+              <input id="input-exe" name="exe_path" type="text" required placeholder="C:\Games\MyGame\game.exe" autocomplete="off" />
+              <button id="btn-browse-exe" type="button" class="btn btn-secondary">Browse</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-workdir">Working Directory (optional, defaults to exe folder)</label>
+            <div class="input-with-btn">
+              <input id="input-workdir" name="working_dir" type="text" placeholder="Leave blank to use executable folder" autocomplete="off" />
+              <button id="btn-browse-workdir" type="button" class="btn btn-secondary">Browse</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-args">Launch Arguments (optional)</label>
+            <input id="input-args" name="args" type="text" placeholder="e.g., -windowed -novid" autocomplete="off" />
+          </div>
+
+          <div class="field field-wide">
+            <label for="input-cover">Cover Image Path (optional)</label>
+            <div class="input-with-btn">
+              <input id="input-cover" name="cover_path" type="text" placeholder="Leave blank for clean initial-letter tile" autocomplete="off" />
+              <button id="btn-browse-cover" type="button" class="btn btn-secondary">Browse</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="manual-form-error" class="form-error" role="alert" hidden></p>
+
+        <div class="form-actions">
+          <button id="btn-cancel-add" type="button" class="btn btn-ghost">Cancel</button>
+          <button id="btn-submit-add" type="submit" class="btn btn-primary">Add to Library</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar" aria-label="Library controls">
+      <div class="toolbar-left">
+        <input id="search-input" type="search" class="search-input" placeholder="Filter games..." aria-label="Filter games" autocomplete="off" />
+        <div id="source-filters" class="source-filters" role="group" aria-label="Filter by source">
+          <button type="button" class="chip is-active" data-source="all">All</button>
+          <button type="button" class="chip" data-source="steam">Steam</button>
+          <button type="button" class="chip" data-source="epic">Epic</button>
+          <button type="button" class="chip" data-source="gog">GOG</button>
+          <button type="button" class="chip" data-source="riot">Riot</button>
+          <button type="button" class="chip" data-source="xbox">Xbox</button>
+          <button type="button" class="chip" data-source="local">Local</button>
+          <button type="button" class="chip" data-source="manual">Manual</button>
+        </div>
+      </div>
+
+      <div class="toolbar-right">
+        <label class="handoff-control" for="select-handoff">
+          <span>On launch:</span>
+          <select id="select-handoff">
+            <option value="close">Exit launcher (Max RAM)</option>
+            <option value="hide">Hide window</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <div id="status-bar" class="status-bar" hidden aria-live="polite">
+      <span id="status-text"></span>
+      <button id="btn-dismiss-status" type="button" class="btn-link">Dismiss</button>
+    </div>
+
+    <main class="content">
+      <div id="game-grid" class="game-grid" aria-live="polite"></div>
+
+      <section id="empty-state" class="empty-state" hidden>
+        <h2 id="empty-title">No Games Found</h2>
+        <p id="empty-description">
+          Click <strong>Rescan Games</strong> to scan Steam, Epic, GOG, Riot, Xbox, and local Games folders,
+          or add a portable executable manually.
+        </p>
+        <div class="empty-actions">
+          <button id="btn-empty-rescan" type="button" class="btn btn-primary">Rescan Games</button>
+          <button id="btn-empty-add" type="button" class="btn btn-secondary">+ Manual Add</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
